@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Local Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Dashboard backups
+app.before-*.py
+
+# Generated electricity data and local patch
+/raw/
+/generation.csv
+/generation.json
+/exchange.csv
+/exchange.json
+/github-finish.patch
+
+# Local configuration and credentials
+.env
+.streamlit/secrets.toml
+application_default_credentials.json
