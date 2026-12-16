@@ -202,6 +202,19 @@ gcloud run jobs execute electricity-ingest \
 Check Cloud Run logs for the two JSON uploads and the two BigQuery merge messages. To test reruns, execute the same command again and confirm that the BigQuery row counts for the date stay the same.
 
 In **Cloud Run → Jobs → `electricity-ingest` → Triggers**, add a Cloud Scheduler trigger using the cron expression **`0 9 * * *`** and the **`Europe/Berlin`** time zone. Select the trigger’s authorized service account. Use **Force run** in Cloud Scheduler and confirm that a new execution completes successfully in Cloud Run History. The scheduled job uses the previous German calendar day.
+#### Reproduce the December 1–11 validation period
+
+The test above loads December 1. To load the remaining dates in a fresh deployment, run:
+
+```bash
+for day in 02 03 04 05 06 07 08 09 10 11; do
+  gcloud run jobs execute electricity-ingest \
+    --project="$PROJECT" --region="$REGION" \
+    --args="2026-12-$day" --wait || break
+done
+```
+
+After the executions succeed, run the daily-count query in **Verification results**, using your own Google Cloud project ID in the table names.
 
 ### 4. Publish a dashboard update
 
